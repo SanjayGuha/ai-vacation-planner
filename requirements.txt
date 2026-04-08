@@ -1,0 +1,5 @@
+crewai[tools]==1.14.0
+streamlit
+requests
+boto3
+python-dotenv

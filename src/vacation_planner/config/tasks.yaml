@@ -1,0 +1,205 @@
+research_destinations_task:
+  description: >
+    Conduct thorough research on both popular and offbeat vacation destinations
+    in {topic}. Use the pre-fetched search data provided below as your primary
+    source of information, then expand on it with your own knowledge.
+
+    === PRE-FETCHED RESEARCH DATA ===
+    {destination_research}
+    === END OF PRE-FETCHED DATA ===
+
+    Your research must cover:
+    - Top 10 popular must-visit tourist attractions with descriptions
+    - Top 10 offbeat, less crowded but highly rewarding hidden gems
+    - Opening timings and best time to visit for each location
+    - Entry fees and any booking requirements
+    - Insider tips and what makes each place special
+    - Best areas to stay in {topic}
+    - Local transport options to reach each location
+    Make sure the information is accurate, up-to-date, and well-organized.
+  expected_output: >
+    A well-structured research report containing:
+    1. Popular Attractions Section:
+       - Name, description, opening timings, entry fee, insider tip
+    2. Offbeat Hidden Gems Section:
+       - Name, description, why it is worth visiting, opening timings, entry fee
+    3. Best areas to stay
+    4. Local transport overview
+    All formatted clearly with sections and bullet points.
+  output_file: output/01_destinations.md
+  agent: Vacation_researcher
+
+research_food_and_dining_task:
+  description: >
+    Research and compile the best food and dining experiences in {topic}.
+    Use the pre-fetched search data provided below as your primary
+    source of information, then expand on it with your own knowledge.
+
+    === PRE-FETCHED FOOD RESEARCH DATA ===
+    {food_research}
+    === END OF PRE-FETCHED DATA ===
+
+    Your research must cover:
+    - Top 10 famous and highly acclaimed restaurants in {topic}
+    - Top 10 hidden local eateries, street food spots, or family-run gems
+    - For each restaurant provide:
+        * Restaurant name and cuisine type
+        * Must-try signature dishes with description
+        * Price range (budget / mid-range / premium)
+        * Opening timings and days
+        * Reservation requirement (yes/no)
+        * Location and what makes it special
+    - Top 5 iconic dishes {topic} is most famous for
+    - Best food markets or food streets to explore
+  expected_output: >
+    A comprehensive food and dining guide containing:
+    1. Famous Restaurants Section:
+       - Name, cuisine, must-try dishes, price range, timings, reservation info
+    2. Hidden Local Gems & Street Food Section:
+       - Name, specialty dishes, price range, timings, location tip
+    3. Iconic Dishes of {topic}:
+       - Dish name, description, where best to try it
+    4. Best Food Markets / Food Streets:
+       - Name, what to expect, best time to visit
+    All formatted clearly with sections and bullet points.
+  output_file: output/02_food_and_dining.md
+  agent: Food_and_Dining_Researcher
+
+plan_itinerary_task:
+  description: >
+    Using the destination research and food research outputs, create a
+    detailed day-by-day vacation itinerary for {topic}. The itinerary must:
+    - Cover a recommended trip duration (suggest ideal number of days)
+    - Each day should include:
+        * Morning, afternoon, and evening activity slots
+        * A mix of popular attractions and offbeat hidden gems
+        * Opening timings for each location visited
+        * Travel time and mode of transport between each spot
+        * Breakfast, lunch, and dinner restaurant suggestions with
+          must-try dishes at each meal
+        * Estimated time to spend at each location
+    - Include one dedicated food exploration day or evening food walk
+    - Suggest the best day to visit crowded spots to avoid peak rush
+    - Add practical tips for each day (what to carry, dress code, etc.)
+  expected_output: >
+    A clean markdown formatted day-by-day itinerary with the following structure:
+
+    # 🗓️ Vacation Itinerary: {topic}
+    **Recommended Duration:** X Days | **Best Time to Visit:** [Season/Months]
+
+    ---
+
+    ## 📅 Day 1: [Theme of the Day]
+
+    | Time | Activity | Details |
+    |------|----------|---------|
+    | 08:00 AM | 🍳 Breakfast | [Restaurant] — Must Try: [Dish] |
+    | 09:30 AM | 🏛️ Visit [Location] | Opens: [Time] · Duration: [X hrs] · Entry: [Fee] |
+    | 12:30 PM | 🍽️ Lunch | [Restaurant] — Must Try: [Dish] |
+    | 02:00 PM | 🥾 Visit [Offbeat Location] | Opens: [Time] · Duration: [X hrs] |
+    | 06:00 PM | 🌅 [Evening Activity] | Details |
+    | 08:00 PM | 🍷 Dinner | [Restaurant] — Must Try: [Dish] |
+
+    ### 💡 Day 1 Tips
+    - [Practical tip 1]
+    - [Practical tip 2]
+
+    ---
+    [Repeat for each day]
+
+    ---
+    ## 🌟 Top 3 Overall Trip Tips
+    1. ...
+    2. ...
+    3. ...
+  output_file: output/03_itinerary.md
+  agent: Ittinary_Planner
+  context:
+    - research_destinations_task
+    - research_food_and_dining_task
+
+budget_and_logistics_task:
+  description: >
+    Based on the destination research, food guide, and itinerary, create a
+    complete budget and logistics plan for the {topic} trip.
+    Use the pre-fetched search data provided below as your primary
+    source of information, then expand on it with your own knowledge.
+
+    === PRE-FETCHED BUDGET & LOGISTICS DATA ===
+    {budget_research}
+    === END OF PRE-FETCHED DATA ===
+
+    This must include:
+    - Recommended trip duration and best time of year to visit {topic}
+    - Estimated daily budget breakdown:
+        * Accommodation (budget / mid-range / luxury options)
+        * Food and dining per day
+        * Entry fees for all attractions
+        * Local transport per day
+        * Miscellaneous and shopping
+    - Total estimated trip cost per person
+    - Best modes of transport to reach {topic}
+    - Local transport options within {topic}
+    - Top 5 money-saving tips specific to {topic}
+    - Important travel advisories
+  expected_output: >
+    A clean markdown formatted budget and logistics report with the following structure:
+
+    # 💰 Budget & Travel Logistics: {topic}
+
+    ## 📋 Trip Overview
+    - **Recommended Duration:** X Days
+    - **Best Time to Visit:** ...
+    - **Peak Season:** ... | **Off-Peak Season:** ...
+
+    ## 💵 Daily Budget Breakdown (Per Person)
+    | Category | 🎒 Budget | 🏨 Mid-Range | 👑 Luxury |
+    |----------|-----------|-------------|---------|
+    | Accommodation | $XX/night | $XX/night | $XX/night |
+    | Food | $XX/day | $XX/day | $XX/day |
+    | Entry Fees | $XX/day | $XX/day | $XX/day |
+    | Transport | $XX/day | $XX/day | $XX/day |
+    | Miscellaneous | $XX/day | $XX/day | $XX/day |
+    | **Total/Day** | **$XX** | **$XX** | **$XX** |
+
+    ## 💸 Estimated Total Trip Cost
+    | Budget Type | Total (X Days) |
+    |-------------|----------------|
+    | 🎒 Budget | $XX |
+    | 🏨 Mid-Range | $XX |
+    | 👑 Luxury | $XX |
+
+    ## ✈️ How to Reach {topic}
+    | Mode | Options | Estimated Cost |
+    |------|---------|----------------|
+    | ✈️ Flight | ... | $XX |
+    | 🚆 Train | ... | $XX |
+    | 🚌 Bus/Road | ... | $XX |
+
+    ## 🚇 Local Transport Guide
+    | Transport | Cost | Best For |
+    |-----------|------|---------|
+    | Metro | $X/trip | ... |
+    | Taxi/Cab | $X/km | ... |
+    | Auto/Tuk-tuk | $X/trip | ... |
+    | Rental Bike/Car | $X/day | ... |
+
+    ## 💡 Top 5 Money-Saving Tips
+    1. ...
+    2. ...
+    3. ...
+    4. ...
+    5. ...
+
+    ## ⚠️ Travel Advisories & Important Info
+    ### 🛂 Visa Requirements
+    ### 🔒 Safety Tips
+    ### 🙏 Local Customs & Etiquette
+    ### 🆘 Emergency Contacts
+    ### 🎒 Packing List
+  output_file: output/04_budget_and_logistics.md
+  agent: Budget_and_Travel_Advisor
+  context:
+    - research_destinations_task
+    - research_food_and_dining_task
+    - plan_itinerary_task
